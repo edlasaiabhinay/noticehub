@@ -13,19 +13,11 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Set default demo credentials for easy testing
+  // Set role and clear credentials
   const setDemoCredentials = (selectedRole: "admin" | "student") => {
     setRole(selectedRole);
-    if (selectedRole === "admin") {
-      setEmail("admin@college.edu");
-      setPassword("admin123");
-    } else {
-      // Since we generated random student emails in seeding, we might not know one exactly.
-      // But let's leave the field open or clear it, OR user has to look at the seeding output.
-      // For now, I'll put a placeholder or blank.
-      setEmail("");
-      setPassword("password123");
-    }
+    setEmail("");
+    setPassword("");
   };
 
   const handleLogin = async () => {
